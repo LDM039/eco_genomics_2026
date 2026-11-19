@@ -1,0 +1,160 @@
+---
+title: "Group_Project_Notebook.Rmd"
+output: html_document
+date: "2026-11-18"
+---
+
+------------------------------------------------------------------------
+
+## 11.17.26 - Group Project Day 1- Getting started
+
+- download gradient forest
+
+- input species files
+
+- run VCFtools using a bash script
+
+**Working Directory**
+
+`/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata`
+
+**Input Files**:
+
+`3.chunking.sh`
+
+`4.GFarray.sh`
+
+`.combineGF.sh`
+
+`GOpipeline`
+
+`Haliotis_rufescens_filt3.contigremoved3.nohop.vcf.gz`
+
+`Urchin_all_filtered.vcf.gz`
+
+`Lottia_gigantea_flt3_sub0.01.vcf.gz`
+
+`Lottia_gigantea_pl_flt3.renamed.vcf.gz`
+
+**Output Files**:
+
+**Programs and dependencies**:
+
+- `R version 4.5.1`
+
+- `R-Studio`
+
+- `VCFtools`
+
+**Scripts**:
+
+`createGDS.R`
+
+**Code**:
+
+Copying Seascape Files (bash)
+
+```{cd /gpfs1/cl/biol3990/PopulationGenomics/Seascape}
+ll
+cp * ~/projects/eco_genomics_2026/Group_Project/mydata
+
+```
+
+Make .csi file for GDS converison
+
+```{bash}
+
+module load bcftools
+
+cd /users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata bcftools index Lottia_gigantea_pl_flt3.renamed.vcf.gz
+```
+
+VCF to GDS code (batch script)
+
+```{r}
+#!/bin/bash
+#SBATCH --job-name=GDS
+#SBATCH --partition=general
+#SBATCH --nodes=1
+#SBATCH --output=./logs/%x.%A_%a.out
+#SBATCH --error=./logs/%x.%A_%a.err
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=ldmathew@uvm.edu
+#SBATCH --time=30:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=40G
+
+module load Rtidyverse
+
+Rscript --vanilla  createGDS.R
+
+echo "Job complete"
+```
+
+\^ createGDS.R code
+
+```{r}
+library(SeqArray)
+
+
+vcf.fn <- "Lottia_gigantea_pl__flt3.renamed.vcf.gz"
+gds.fn <- "Lottia_gigantea_pl_flt3.renamed.gds"
+seqVCF2GDS(vcf.fn, gds.fn, parallel = 8)
+
+```
+
+\*EDIT NAMES IN THIS CODE BEFORE RUNNING\^\^\^
+
+Batch job no.2
+
+```{r}
+#!/bin/bash
+#SBATCH --job-name=GDS
+#SBATCH --partition=general
+#SBATCH --nodes=1
+#SBATCH --output=./logs/%x.%A_%a.out
+#SBATCH --error=./logs/%x.%A_%a.err
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=ldmathew@uvm.edu
+#SBATCH --time=30:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=40G
+
+for KEEP in pops/*.txt; do
+POP=$(basename $KEEP .txt)   # e.g. pops/BOD.txt -> BOD
+echo "== $POP =="
+vcftools --gzvcf $VCF \
+--keep $KEEP \
+--freq  \
+--out ${POP}_AF
+
+done
+```
+
+**Images**:
+
+**Notes/Observations**:
+
+Project Overview
+
+Genomic data
+
+1.0 - generate allele frequencies
+
+1.1 - allele frequency matrix
+
+1.2 - impute
+
+Environmental data
+
+2.  filter with GO terms
+
+\*Ignore 3-6 if using whole data (will circle back around if time permits)
+
+7.  Use GDS files (like VCF but smaller)
+
+**Next Steps**:
+
+- Complete same script for sea urchin and haliotis data
+
+- Run job no. 2

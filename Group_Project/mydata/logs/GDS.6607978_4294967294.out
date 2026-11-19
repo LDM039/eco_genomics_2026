@@ -1,0 +1,90 @@
+##< 2026-11-19 14:58:06
+Variant Call Format (VCF) Import:
+    file:
+        Lottia_gigantea_flt3_sub0.01.vcf.gz (47.6M)
+    file format: VCFv4.2
+    genome reference: file:///users/d/s/dsadler1/Pi_shared/MultiSpeciesGO/Lottiagigantea/ref/GCA_000327385.1_Helro1_genomic.fna
+    # of sets of chromosomes (ploidy): 2
+    # of samples: 553
+    genotype field: GT
+    genotype storage: bit2
+    compression method: LZMA_RA
+    # of cores/jobs: 8
+    calculating the total number of variants using Rsamtools ...
+    # of variants: 18,116
+    >>> writing to 8 files: <<<
+        Lottia_gigantea_flt3_sub0_tmp01_689ef1f392ef	[1 .. 2,272]
+        Lottia_gigantea_flt3_sub0_tmp02_689ef684cb634	[2,273 .. 4,536]
+        Lottia_gigantea_flt3_sub0_tmp03_689ef745fe95b	[4,537 .. 6,808]
+        Lottia_gigantea_flt3_sub0_tmp04_689ef73e273cf	[6,809 .. 9,072]
+        Lottia_gigantea_flt3_sub0_tmp05_689ef3c931c36	[9,073 .. 11,344]
+        Lottia_gigantea_flt3_sub0_tmp06_689ef108186c8	[11,345 .. 13,608]
+        Lottia_gigantea_flt3_sub0_tmp07_689ef3935e49	[13,609 .. 15,880]
+        Lottia_gigantea_flt3_sub0_tmp08_689ef225fda92	[15,881 .. 18,116]
+        |> 1 [2026-11-19 14:58:15 done]
+        |> 2 [2026-11-19 14:58:15 done]
+        |> 3 [2026-11-19 14:58:15 done]
+        |> 5 [2026-11-19 14:58:15 done]
+        |> 6 [2026-11-19 14:58:15 done]
+        |> 4 [2026-11-19 14:58:15 done]
+        |> 8 [2026-11-19 14:58:15 done]
+        |> 7 [2026-11-19 14:58:16 done]
+    >>> Done (2026-11-19 14:58:16) <<<
+    INFO: INDEL,IDV,IMF,DP,VDB,RPBZ,MQBZ,BQBZ,MQSBZ,NMBZ,SCBZ,FS,SGB,MQ0F,AC,AN,DP4,MQ,AF,MAF
+    FORMAT: PL,DP,AD,GQ
+Output:
+    Lottia_gigantea_flt3_sub0.01.gds
+Merging:
+    Lottia_gigantea_flt3_sub0_tmp01_689ef1f392ef [done, 2026-11-19 14:58:16]
+    Lottia_gigantea_flt3_sub0_tmp02_689ef684cb634 [done, 2026-11-19 14:58:16]
+    Lottia_gigantea_flt3_sub0_tmp03_689ef745fe95b [done, 2026-11-19 14:58:16]
+    Lottia_gigantea_flt3_sub0_tmp04_689ef73e273cf [done, 2026-11-19 14:58:17]
+    Lottia_gigantea_flt3_sub0_tmp05_689ef3c931c36 [done, 2026-11-19 14:58:17]
+    Lottia_gigantea_flt3_sub0_tmp06_689ef108186c8 [done, 2026-11-19 14:58:17]
+    Lottia_gigantea_flt3_sub0_tmp07_689ef3935e49 [done, 2026-11-19 14:58:18]
+    Lottia_gigantea_flt3_sub0_tmp08_689ef225fda92 [done, 2026-11-19 14:58:18]
+Digests:
+    sample.id  [md5: e7cd440d6c79d86101aaa5cdae8c2a97]
+    variant.id  [md5: d84a3c8a2b64ad14167b9128737340d2]
+    position  [md5: a745046838063dc134156dc30cbc3856]
+    chromosome  [md5: 3219339a70f453c7ee3aab52a56981e6]
+    allele  [md5: 991194e1e8c727688d5d7e1fd2a2116f]
+    genotype  [md5: 110904943f14e6ac2d4d4518311cf722]
+    phase  [md5: d39748fed69987953885be9d629a8d96]
+    annotation/id  [md5: 227cba0e174fd63c367f3123d499cb34]
+    annotation/qual  [md5: 41793cccc5f660f3512f4531f635c5f1]
+    annotation/filter  [md5: 1d2d42c03777c71fa570a55c9a4d06f9]
+    annotation/info/INDEL  [md5: 687de40e2fc939a199af362b56e94aef]
+    annotation/info/IDV  [md5: 0e7679304fa8dad89d21478044ba6717]
+    annotation/info/IMF  [md5: 2a7dd84b8db5a4641d5f226b118fe577]
+    annotation/info/DP  [md5: 7d7fa8bb373ab4a37d5b02e74d0410c1]
+    annotation/info/VDB  [md5: fe443abf9e9a18d465e4642e36f28b2f]
+    annotation/info/RPBZ  [md5: 767ddd0af585e2d052b9905d10ebc5d4]
+    annotation/info/MQBZ  [md5: 8443659acb32acce038a8fb8540e2f05]
+    annotation/info/BQBZ  [md5: cf2cbea3551bbaf28407276d3610c108]
+    annotation/info/MQSBZ  [md5: fdf288b472dc336f397610d07642e271]
+    annotation/info/NMBZ  [md5: 75c0820d80663d97acbce3c1aed9e4d8]
+    annotation/info/SCBZ  [md5: 14729306b413d01a4bb3d6e2203f0716]
+    annotation/info/FS  [md5: a3b837b98b5ed66b33886061cea75d9c]
+    annotation/info/SGB  [md5: b72d074ec600f996eb66ea0a5a0ebd85]
+    annotation/info/MQ0F  [md5: a3b837b98b5ed66b33886061cea75d9c]
+    annotation/info/AC  [md5: ddb3ff659f4927606fc7ba378cad2c17]
+    annotation/info/AN  [md5: 72a230bdfa4124c2d443347ee4f7a8fb]
+    annotation/info/DP4  [md5: c34724347c8daa6d59a4f898412d8274]
+    annotation/info/MQ  [md5: c4234ecca93aa39d2e186e7eef4bd548]
+    annotation/info/AF  [md5: 5578b1ec833c2f935a9caa573c9bdcaf]
+    annotation/info/MAF  [md5: a0891f93a01e1a3d150b86ae179c11d2]
+    annotation/format/PL  [md5: 305bd8d1c2902df97013668bc2b36941]
+    annotation/format/DP  [md5: 3c80a27e3692cca3ba191d929106c9cf]
+    annotation/format/AD  [md5: 7346b99751742b326e2354632cd26834]
+    annotation/format/GQ  [md5: a745827d397956fe21e463dd6e661856]
+Done.  # 2026-11-19 14:58:18
+Optimize the access efficiency ...
+Clean up the fragments of GDS file:
+    open the file 'Lottia_gigantea_flt3_sub0.01.gds' (38.7M)
+    # of fragments: 374
+    save to 'Lottia_gigantea_flt3_sub0.01.gds.tmp'
+    rename 'Lottia_gigantea_flt3_sub0.01.gds.tmp' (38.6M, reduced: 2.9K)
+    # of fragments: 127
+##> 2026-11-19 14:58:18
+Job complete

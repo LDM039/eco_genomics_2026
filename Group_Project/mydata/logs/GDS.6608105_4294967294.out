@@ -1,0 +1,84 @@
+##< 2026-11-19 15:11:52
+Variant Call Format (VCF) Import:
+    file:
+        Urchin_all_filtered.vcf.gz (3.9G)
+    file format: VCFv4.2
+    genome reference: file:///users/c/p/cpetak/WGS/reference_genome/GCF_000002235.5_Spur_5.0_genomic.fna
+    # of sets of chromosomes (ploidy): 2
+    # of samples: 137
+    genotype field: GT
+    genotype storage: bit2
+    compression method: LZMA_RA
+    # of cores/jobs: 8
+    calculating the total number of variants using Rsamtools ...
+    # of variants: 10,167,176
+    >>> writing to 8 files: <<<
+        Urchin_all_filtered_tmp01_b5b7d2285a945	[1 .. 1,270,904]
+        Urchin_all_filtered_tmp02_b5b7d17b42164	[1,270,905 .. 2,541,808]
+        Urchin_all_filtered_tmp03_b5b7d6ea4bbdf	[2,541,809 .. 3,812,712]
+        Urchin_all_filtered_tmp04_b5b7d6e4fbb9	[3,812,713 .. 5,083,616]
+        Urchin_all_filtered_tmp05_b5b7d778619a8	[5,083,617 .. 6,354,520]
+        Urchin_all_filtered_tmp06_b5b7d71f5f92c	[6,354,521 .. 7,625,424]
+        Urchin_all_filtered_tmp07_b5b7d3287b2bc	[7,625,425 .. 8,896,328]
+        Urchin_all_filtered_tmp08_b5b7d3d4e3830	[8,896,329 .. 10,167,176]
+        |> 1 [2026-11-19 15:20:22 done]
+        |> 2 [2026-11-19 15:20:39 done]
+        |> 3 [2026-11-19 15:20:42 done]
+        |> 4 [2026-11-19 15:20:46 done]
+        |> 5 [2026-11-19 15:20:54 done]
+        |> 6 [2026-11-19 15:21:17 done]
+        |> 7 [2026-11-19 15:21:19 done]
+        |> 8 [2026-11-19 15:21:30 done]
+    >>> Done (2026-11-19 15:21:30) <<<
+    INFO: INDEL,IDV,IMF,DP,VDB,RPB,MQB,BQB,MQSB,SGB,MQ0F,ICB,HOB,AC,AN,DP4,MQ
+    FORMAT: PL
+Output:
+    Urchin_all_filtered.vcf.gds
+Merging:
+    Urchin_all_filtered_tmp01_b5b7d2285a945 [done, 2026-11-19 15:22:00]
+    Urchin_all_filtered_tmp02_b5b7d17b42164 [done, 2026-11-19 15:22:29]
+    Urchin_all_filtered_tmp03_b5b7d6ea4bbdf [done, 2026-11-19 15:23:00]
+    Urchin_all_filtered_tmp04_b5b7d6e4fbb9 [done, 2026-11-19 15:23:32]
+    Urchin_all_filtered_tmp05_b5b7d778619a8 [done, 2026-11-19 15:24:04]
+    Urchin_all_filtered_tmp06_b5b7d71f5f92c [done, 2026-11-19 15:24:35]
+    Urchin_all_filtered_tmp07_b5b7d3287b2bc [done, 2026-11-19 15:25:05]
+    Urchin_all_filtered_tmp08_b5b7d3d4e3830 [done, 2026-11-19 15:25:36]
+Digests:
+    sample.id  [md5: b46cc8ef88c2253da1ecd4b9e16e5c26]
+    variant.id  [md5: 54f205358f214e36494c42ced6e8b731]
+    position  [md5: 21297b5dc35b00dc069967864986fd59]
+    chromosome  [md5: 1be3ab5b582d5686180f9809623672df]
+    allele  [md5: 787a89e797acea505b6c08cacb8d8622]
+    genotype  [md5: 3de42a298c5bf6a2597647b6af47766d]
+    phase  [md5: 416a37c3cd01ae3ac488cf071bcce3bd]
+    annotation/id  [md5: 5679a7253d3bb4e4bcae08dee7ba34fc]
+    annotation/qual  [md5: 05a21e3e2bf578bea3620f507fd5964e]
+    annotation/filter  [md5: 4bd6dd60141a3420e1ec7713ad5de45f]
+    annotation/info/INDEL  [md5: 5d8b6ac0bf587e5480546ba90be8de64]
+    annotation/info/IDV  [md5: 7bf5a5d97405ae1fe9c53e6cd3b5074e]
+    annotation/info/IMF  [md5: 48a6144b768c1ffa27c40acfebcfec27]
+    annotation/info/DP  [md5: dcb8709d570e414934380672bc756a7b]
+    annotation/info/VDB  [md5: ffb618623ed6171fdbf0bea4c1343b82]
+    annotation/info/RPB  [md5: f6251c1cc1a861fe0ae7295d941adb9e]
+    annotation/info/MQB  [md5: 4a7f275a4629bb88a190e3289d08ea3d]
+    annotation/info/BQB  [md5: 8af398bb9b6bc2f54bf3d8a9d4de339c]
+    annotation/info/MQSB  [md5: b497cb1565ee1a38df900fffae30707d]
+    annotation/info/SGB  [md5: e26b202172248fb4db49e2004a338163]
+    annotation/info/MQ0F  [md5: 03b8879477b8f6b80e378959e925a9e2]
+    annotation/info/ICB  [md5: 17898f7d7ecc2edc9313f3f484a0a4d5]
+    annotation/info/HOB  [md5: 510feb55f6589171b4a467a36e52ed3b]
+    annotation/info/AC  [md5: 7948a67d9509db7cf986fbd1027ecdfb]
+    annotation/info/AN  [md5: 700f499fd9034e3e1cecc784324d5c6c]
+    annotation/info/DP4  [md5: 12e5baaa731043bb94f3f5042cb79100]
+    annotation/info/MQ  [md5: 36c220278383f22438e0535088a712a1]
+    annotation/format/PL  [md5: 056dfc69d6c0473b7dc4e3a78a395dae]
+Done.  # 2026-11-19 15:25:47
+Optimize the access efficiency ...
+Clean up the fragments of GDS file:
+    open the file 'Urchin_all_filtered.vcf.gds' (2.9G)
+    # of fragments: 472
+    save to 'Urchin_all_filtered.vcf.gds.tmp'
+    rename 'Urchin_all_filtered.vcf.gds.tmp' (2.9G, reduced: 4.3K)
+    # of fragments: 101
+##> 2026-11-19 15:25:48
+Job complete

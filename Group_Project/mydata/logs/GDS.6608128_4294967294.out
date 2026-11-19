@@ -1,0 +1,88 @@
+##< 2026-11-19 15:12:10
+Variant Call Format (VCF) Import:
+    file:
+        Haliotis_rufescens_filt3.contigremoved3.nohop.vcf.gz (2.9G)
+    file format: VCFv4.2
+    genome reference: file:///gpfs1/home/d/s/dsadler1/Pi_shared/MultiSpeciesGO/Conner/Ref/GCA_023055435.1_xgHalRufe1.0.p_genomic.fna
+    # of sets of chromosomes (ploidy): 2
+    # of samples: 9
+    genotype field: GT
+    genotype storage: bit2
+    compression method: LZMA_RA
+    # of cores/jobs: 8
+    calculating the total number of variants using Rsamtools ...
+    # of variants: 36,107,385
+    >>> writing to 8 files: <<<
+        Haliotis_rufescens_filt3_tmp01_2b7bae3b7651cd	[1 .. 4,513,424]
+        Haliotis_rufescens_filt3_tmp02_2b7bae1671630e	[4,513,425 .. 9,026,848]
+        Haliotis_rufescens_filt3_tmp03_2b7bae7f6bbca9	[9,026,849 .. 13,540,272]
+        Haliotis_rufescens_filt3_tmp04_2b7bae26080609	[13,540,273 .. 18,053,696]
+        Haliotis_rufescens_filt3_tmp05_2b7bae620b38b1	[18,053,697 .. 22,567,120]
+        Haliotis_rufescens_filt3_tmp06_2b7bae66970ad6	[22,567,121 .. 27,080,544]
+        Haliotis_rufescens_filt3_tmp07_2b7baee97ebe1	[27,080,545 .. 31,593,968]
+        Haliotis_rufescens_filt3_tmp08_2b7bae47677016	[31,593,969 .. 36,107,385]
+        |> 1 [2026-11-19 15:18:41 done]
+        |> 3 [2026-11-19 15:18:49 done]
+        |> 2 [2026-11-19 15:18:49 done]
+        |> 5 [2026-11-19 15:18:52 done]
+        |> 4 [2026-11-19 15:18:56 done]
+        |> 6 [2026-11-19 15:19:05 done]
+        |> 7 [2026-11-19 15:19:07 done]
+        |> 8 [2026-11-19 15:19:19 done]
+    >>> Done (2026-11-19 15:19:19) <<<
+    INFO: INDEL,IDV,IMF,DP,VDB,RPBZ,MQBZ,BQBZ,MQSBZ,NMBZ,SCBZ,FS,SGB,MQ0F,AC,AN,DP4,MQ
+    FORMAT: PL,DP,AD,GQ
+Output:
+    Haliotis_rufescens_filt3.contigremoved3.nohop.gds
+Merging:
+    Haliotis_rufescens_filt3_tmp01_2b7bae3b7651cd [done, 2026-11-19 15:19:37]
+    Haliotis_rufescens_filt3_tmp02_2b7bae1671630e [done, 2026-11-19 15:20:04]
+    Haliotis_rufescens_filt3_tmp03_2b7bae7f6bbca9 [done, 2026-11-19 15:20:31]
+    Haliotis_rufescens_filt3_tmp04_2b7bae26080609 [done, 2026-11-19 15:20:57]
+    Haliotis_rufescens_filt3_tmp05_2b7bae620b38b1 [done, 2026-11-19 15:21:17]
+    Haliotis_rufescens_filt3_tmp06_2b7bae66970ad6 [done, 2026-11-19 15:21:43]
+    Haliotis_rufescens_filt3_tmp07_2b7baee97ebe1 [done, 2026-11-19 15:22:02]
+    Haliotis_rufescens_filt3_tmp08_2b7bae47677016 [done, 2026-11-19 15:22:30]
+Digests:
+    sample.id  [md5: 18c63171a0f8fda493a54a3848b8e348]
+    variant.id  [md5: 236e95bbd12a4e0e49041d27fc195719]
+    position  [md5: 82a1903d4797af728826116393e09924]
+    chromosome  [md5: 6b41a2473217a451ee7d0f0744802fb0]
+    allele  [md5: 6e8329889856f874f4ad15f671ea9b18]
+    genotype  [md5: c4c721cf0b4d6069d8f4bbe1e8085740]
+    phase  [md5: 6898fccc53641e46a91b81b970768641]
+    annotation/id  [md5: 22339fd155c816263f8781020ad66c81]
+    annotation/qual  [md5: 0f9d0a94ff14f1ed4fcc11b0c0b267aa]
+    annotation/filter  [md5: 6f41bccf7c120f95f4e99626a73f0ef5]
+    annotation/info/INDEL  [md5: b2c443af48e46b6878831240836a0498]
+    annotation/info/IDV  [md5: 25de12cc19a51a903e3882faaf506c85]
+    annotation/info/IMF  [md5: 84c9d1a4c9998528ef43c4cbd333e7f3]
+    annotation/info/DP  [md5: 63b46ba0e8e31f9bb81e9e90b0541951]
+    annotation/info/VDB  [md5: c59de0dd3a49ca097ed33085ee80e5e2]
+    annotation/info/RPBZ  [md5: f2faee5e4a32f618611d30482ff3c4d3]
+    annotation/info/MQBZ  [md5: c4183ff657a62a4cd86d247d7a97a5c3]
+    annotation/info/BQBZ  [md5: 5289827091c01344d99e4a6768b41262]
+    annotation/info/MQSBZ  [md5: ca5de557609e871107db126b482f1380]
+    annotation/info/NMBZ  [md5: cd4bf5fa03856158a506578fef7abd7f]
+    annotation/info/SCBZ  [md5: 588949562d2af49dccaf9193dd0a06d6]
+    annotation/info/FS  [md5: 814414d646b3c9ae883f7a2f6faf4678]
+    annotation/info/SGB  [md5: fb068fd9b808de0111e89484fc7f425b]
+    annotation/info/MQ0F  [md5: 814414d646b3c9ae883f7a2f6faf4678]
+    annotation/info/AC  [md5: e1f6669cc62d9ffc3f44f719f87cf6ee]
+    annotation/info/AN  [md5: 9cc9e45e03d47fa9503ffc8995d8f9a7]
+    annotation/info/DP4  [md5: caff7e1b7e7fba858912bf4be4132c23]
+    annotation/info/MQ  [md5: 23e1f9b9deb41d935bf095bca0d522b4]
+    annotation/format/PL  [md5: 88f0da77134369a4c7a3cb03f566be23]
+    annotation/format/DP  [md5: 36b70bd51bf254e72cd7cb949ced9684]
+    annotation/format/AD  [md5: 9794edcd0eec51efc62a5ea5c3523de5]
+    annotation/format/GQ  [md5: ee643efae90a81834f4f0ba61a56de2b]
+Done.  # 2026-11-19 15:22:44
+Optimize the access efficiency ...
+Clean up the fragments of GDS file:
+    open the file 'Haliotis_rufescens_filt3.contigremoved3.nohop.gds' (1.9G)
+    # of fragments: 594
+    save to 'Haliotis_rufescens_filt3.contigremoved3.nohop.gds.tmp'
+    rename 'Haliotis_rufescens_filt3.contigremoved3.nohop.gds.tmp' (1.9G, reduced: 5.5K)
+    # of fragments: 121
+##> 2026-11-19 15:22:45
+Job complete

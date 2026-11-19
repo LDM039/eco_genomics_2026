@@ -1,0 +1,23 @@
+#!/bin/bash
+#SBATCH --job-name=VCFtools
+#SBATCH --partition=general
+#SBATCH --nodes=1
+#SBATCH --output=./logs/%x.%A_%a.out
+#SBATCH --error=./logs/%x.%A_%a.err
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=ldmathew@uvm.edu
+#SBATCH --time=30:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=40G
+
+VCF=Lottia_gigantea_pl_flt3.renamed.vcf.gz
+for KEEP in pops/*.txt; do
+POP=$(basename $KEEP .txt)   # e.g. pops/BOD.txt -> BOD
+echo "== $POP =="
+vcftools --gzvcf $VCF \
+--keep $KEEP \
+--freq  \
+--out ${POP}_AF
+
+done 
+

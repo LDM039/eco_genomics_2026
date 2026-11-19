@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+#SBATCH -c 1
+#SBATCH -N 1 # on one node
+#SBATCH -t 30:00:00 # Adjust as needed
+#SBATCH --mem 500G # Adjust as needed
+#SBATCH -p general
+#SBATCH -o gradientforestcombine.%a.out # Standard output
+#SBATCH --mail-type=END
+#SBATCH --mail-user=daniel.sadler@uvm.edu
+
+module load Rtidyverse/4.4.1
+
+### Run R script with task ID
+Rscript --vanilla combinegradientforest.R
+
+my_job_header
+date
+echo "done"
