@@ -2,6 +2,8 @@ library(dplyr)
 library(tidyr)
 library(readr)
 
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata")
+
 af_files <- list.files(pattern = "_AF\\.frq$")
 
 read_af <- function(file){
@@ -32,4 +34,4 @@ af_matrix <- all_af %>%
 
 
 
-save(af_matrix, file="AF_matrix_Hali.RData")
+save(af_matrix, file="AF_matrix_Lottia.RData")

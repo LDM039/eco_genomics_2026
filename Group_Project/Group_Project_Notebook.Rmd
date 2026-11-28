@@ -44,8 +44,6 @@ date: "2026-11-18"
 
 - `R-Studio`
 
-- `VCFtools`
-
 **Scripts**:
 
 `createGDS.R`
@@ -103,34 +101,6 @@ seqVCF2GDS(vcf.fn, gds.fn, parallel = 8)
 
 ```
 
-\*EDIT NAMES IN THIS CODE BEFORE RUNNING\^\^\^
-
-Batch job no.2
-
-```{r}
-#!/bin/bash
-#SBATCH --job-name=GDS
-#SBATCH --partition=general
-#SBATCH --nodes=1
-#SBATCH --output=./logs/%x.%A_%a.out
-#SBATCH --error=./logs/%x.%A_%a.err
-#SBATCH --mail-type=ALL
-#SBATCH --mail-user=ldmathew@uvm.edu
-#SBATCH --time=30:00:00
-#SBATCH --cpus-per-task=8
-#SBATCH --mem=40G
-
-for KEEP in pops/*.txt; do
-POP=$(basename $KEEP .txt)   # e.g. pops/BOD.txt -> BOD
-echo "== $POP =="
-vcftools --gzvcf $VCF \
---keep $KEEP \
---freq  \
---out ${POP}_AF
-
-done
-```
-
 **Images**:
 
 **Notes/Observations**:
@@ -157,4 +127,232 @@ Environmental data
 
 - Complete same script for sea urchin and haliotis data
 
-- Run job no. 2
+- Run VCF tools for Lottia (batch job)
+
+------------------------------------------------------------------------
+
+## 11.17.26 - Group Project Day 2- Continuing with GCF and VCF Tools
+
+- Convert Haliotis and Sea urchin VCF files to GCF
+
+- Run VCFtools using a bash script
+
+**Working Directory**
+
+`/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata`
+
+**Input Files**:
+
+`3.chunking.sh`
+
+`4.GFarray.sh`
+
+`.combineGF.sh`
+
+`GOpipeline`
+
+`Haliotis_rufescens_filt3.contigremoved3.nohop.vcf.gz`
+
+`Urchin_all_filtered.vcf.gz`
+
+`Lottia_gigantea_flt3_sub0.01.vcf.gz`
+
+`Lottia_gigantea_pl_flt3.renamed.vcf.gz`
+
+**Output Files**:
+
+**Programs and dependencies**:
+
+- `R version 4.5.1`
+
+- `R-Studio`
+
+- `VCFtools`
+
+**Scripts**:
+
+`createGDS_2.R`
+
+`createGDS_3.R`
+
+**Code**:
+
+createGDS_2.R
+
+```{r}
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata")
+library(SeqArray)
+
+vcf.fn <- "Urchin_all_filtered.vcf.gz"
+gds.fn <- "Urchin_all_filtered.vcf.gds"
+seqVCF2GDS(vcf.fn, gds.fn, parallel = 8)
+```
+
+createGDS_3.R
+
+```{r}
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata")
+library(SeqArray)
+
+vcf.fn <- "Haliotis_rufescens_filt3.contigremoved3.nohop.vcf.gz"
+gds.fn <- "Haliotis_rufescens_filt3.contigremoved3.nohop.gds"
+seqVCF2GDS(vcf.fn, gds.fn, parallel = 8)
+
+```
+
+- These two scripts run with same bash script from day 1, just with changed input scripts
+
+Lottia VCF tools Bash Script
+
+```{r}
+#!/bin/bash
+#SBATCH --job-name=L_VCFtools
+#SBATCH --partition=general
+#SBATCH --nodes=1
+#SBATCH --output=./logs/%x.%A_%a.out
+#SBATCH --error=./logs/%x.%A_%a.err
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=ldmathew@uvm.edu
+#SBATCH --time=30:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=40G
+
+VCF=Lottia_gigantea_pl_flt3.renamed.vcf.gz
+for KEEP in L_pops/*.txt; do
+POP=$(basename $KEEP .txt)   # e.g. pops/BOD.txt -> BOD
+echo "== $POP =="
+vcftools --gzvcf $VCF \
+--keep $KEEP \
+--freq  \
+--out ${POP}_AF
+
+done 
+
+```
+
+**Images**:
+
+`none`
+
+**Notes/Observations**:
+
+**Next Steps**:
+
+- Download pops files for Urchin and Haliotis from Seascape folder
+
+- Change names of pops files to distinguish between Lottia, Urchin, and Haliotis
+
+- Run VCFtools for Urchin and Haliotis
+
+- Run AFgeneration script
+
+------------------------------------------------------------------------
+
+## 11.28.26 - Group Project Day 3- Generational Allele Freq - Lottia
+
+- Create allele frequency matrix for Lottia data
+
+**Working Directory**
+
+`/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata`
+
+**Input Files**:
+
+All pops files (lottia) with \_AF.frq ending
+
+ie. `WIL_AP.frq`
+
+**Output Files**:
+
+`AF_matrix_Lottia.RData`
+
+**Programs and dependencies**:
+
+- `R version 4.5.1`
+
+- `R-Studio`
+
+**Scripts**:
+
+`1.1.AFgeneration.R`
+
+**Code**:
+
+R Script
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(readr)
+
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata")
+
+af_files <- list.files(pattern = "_AF\\.frq$")
+
+read_af <- function(file){
+  pop <- gsub("_AF\\.frq$", "", file)  
+  df <- read_tsv(file, col_types = cols(
+    CHROM = col_character(),
+    POS = col_integer(),
+    N_ALLELES = col_integer(),
+    N_CHR = col_integer(),
+    .default = col_character()
+  ))
+  
+  df <- df %>%
+    mutate(AF = sapply(strsplit(df[[5]], " "), function(x){
+      as.numeric(sub(".*:(.*)", "\\1", x[1]))
+    })) %>%
+    select(CHROM, POS, AF)
+  
+  df$pop <- pop
+  return(df)
+}
+
+all_af <- lapply(af_files, read_af) %>% bind_rows()
+
+af_matrix <- all_af %>%
+  unite(SNP, CHROM, POS, sep=":") %>%
+  pivot_wider(names_from = SNP, values_from = AF)
+
+
+
+save(af_matrix, file="AF_matrix_Lottia.RData")
+```
+
+Bash Script
+
+```{bash}
+#!/bin/bash
+#SBATCH --job-name=AFgenLottia
+#SBATCH --partition=general
+#SBATCH --nodes=1
+#SBATCH --output=./logs/%x.%A_%a.out
+#SBATCH --error=./logs/%x.%A_%a.err
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=ldmathew@uvm.edu
+#SBATCH --time=30:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=40G
+
+module load Rtidyverse
+
+Rscript --vanilla  1.1.AFgeneration.R
+
+echo "Job complete"
+
+```
+
+**Images**:
+
+`none`
+
+**Notes/Observations**:
+
+**Next Steps**:
+
+- Download pops files for Urchin and Haliotis from Seascape folder
+
+- Run VCFtools for Urchin and Haliotis
+
+- Run AF generation script for Urchin and Haliotis
