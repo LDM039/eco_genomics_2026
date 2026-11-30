@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=VCFtools
+#SBATCH --job-name=U_VCFtools
 #SBATCH --partition=general
 #SBATCH --nodes=1
 #SBATCH --output=./logs/%x.%A_%a.out
@@ -11,8 +11,8 @@
 #SBATCH --mem=40G
 
 VCF=Urchin_all_filtered.vcf.gz
-for KEEP in pops/*.txt; do
-POP=$(basename $KEEP .txt)   # e.g. pops/BOD.txt -> BOD
+for KEEP in U_pops/*.txt; do
+POP=$(basename $KEEP .txt)   # e.g. U_pops/BOD.txt -> BOD
 echo "== $POP =="
 vcftools --gzvcf $VCF \
 --keep $KEEP \
