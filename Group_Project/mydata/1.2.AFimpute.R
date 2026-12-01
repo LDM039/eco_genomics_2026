@@ -1,4 +1,5 @@
 library(matrixStats)
+load("AF_matrix_Haliotis.RData")
 
 # Separate pop column
 pop <- af_matrix$pop
@@ -19,4 +20,4 @@ mat[na_idx] <- col_means[na_idx[,2]]
 # Recombine
 af_matrix_imputed <- data.frame(pop = pop, mat, check.names = FALSE)
 
-save(af_matrix_imputed, file = "af_matrix_imputed_Balanus.RData")
+save(af_matrix_imputed, file = "af_matrix_imputed_Haliotis.RData")

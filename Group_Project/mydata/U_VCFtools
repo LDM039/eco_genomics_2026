@@ -12,7 +12,7 @@
 
 VCF=Urchin_all_filtered.vcf.gz
 for KEEP in U_pops/*.txt; do
-POP=$(basename $KEEP .txt)   # e.g. U_pops/BOD.txt -> BOD
+POP=$(basename $KEEP.txt)   # e.g. U_pops/BOD.txt -> BOD
 echo "== $POP =="
 vcftools --gzvcf $VCF \
 --keep $KEEP \
