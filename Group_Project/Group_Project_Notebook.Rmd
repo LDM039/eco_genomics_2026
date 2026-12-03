@@ -55,7 +55,6 @@ Copying Seascape Files (bash)
 ```{cd /gpfs1/cl/biol3990/PopulationGenomics/Seascape}
 ll
 cp * ~/projects/eco_genomics_2026/Group_Project/mydata
-
 ```
 
 Make .csi file for GDS converison
@@ -131,7 +130,7 @@ Environmental data
 
 ------------------------------------------------------------------------
 
-## 11.17.26 - Group Project Day 2- Continuing with GCF conversions and VCF Tools (Lottia)
+## 11.19.26 - Group Project Day 2- Continuing with GCF conversions and VCF Tools (Lottia)
 
 - Convert Haliotis and Sea urchin VCF files to GCF
 
@@ -392,6 +391,8 @@ echo "Job complete"
 
 `U_VCFtools`
 
+`1.1.AFgeneration.R`
+
 **Code**:
 
 Make Haliotis pops files
@@ -494,13 +495,12 @@ done
 
 - Run AF generation script for Urchin and Haliotis
 
-<!-- -->
-
 - Run AF generation script for Urchin and Haliotis
+- 
 
 ------------------------------------------------------------------------
 
-## 12.01.26 - Group Project Day 5- Fixing data issues + imputing
+## 12.01.26 - Group Project Day 5- Fixing Data Issues and Imputing
 
 - Re-ran all previous Haliotis code with correct data file
 - Imported AF data for Haliotis
@@ -527,8 +527,6 @@ all files in `/gpfs1/cl/biol3990/PopulationGenomics/Seascape/AFs`
 
 `AF_matrix_Urchin.RData`
 
-`AF_matrix_Haliotis.RData`
-
 **Programs and dependencies**:
 
 - `R version 4.5.1`
@@ -538,6 +536,10 @@ all files in `/gpfs1/cl/biol3990/PopulationGenomics/Seascape/AFs`
 - `vcftools`
 
 **Scripts**:
+
+`1.1.AFgeneration_Urchin.R`
+
+`1.2.AFimpute.R`
 
 **Code**:
 
@@ -729,3 +731,313 @@ save(af_matrix_imputed, file = "af_matrix_imputed_Haliotis.RData")
 - 1.2 AF impute code for Haliotis
 
   - look for `AF_matrix_Haliotis.RData` in Hal_AF folder
+
+------------------------------------------------------------------------
+
+## 12.03.26 - Group Project Day 6- 
+
+- Re-run Haliotis AF_matrix code (ran out of data last run)
+
+- Impute Haliotis AF data
+
+- Remove highly correlated GO values
+
+- Chunking of Lottia data
+
+**Working Directory**
+
+`/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata`
+
+**Input Files**:
+
+**Output Files**:
+
+`AF_matrix_Haliotis.RData`
+
+**Programs and dependencies**:
+
+- `R version 4.5.1`
+
+- `R-Studio`
+
+- `caret` package
+
+- `dplyr` package
+
+**Scripts**:
+
+`2.GOfiltcor.R`
+
+`3.GFchunking.R`
+
+**Code**:
+
+Haliotis Impute code
+
+```{r}
+library(matrixStats)
+load("AF_matrix_Haliotis.RData")
+
+# Separate pop column
+pop <- af_matrix$pop
+
+# Convert to numeric matrix (drop pop)
+mat <- as.matrix(af_matrix[ , -1])
+
+# Convert NaN → NA (important!)
+mat[is.nan(mat)] <- NA
+
+# Fast column means
+col_means <- colMeans2(mat, na.rm = TRUE)
+
+# Replace NA values
+na_idx <- which(is.na(mat), arr.ind = TRUE)
+mat[na_idx] <- col_means[na_idx[,2]]
+
+# Recombine
+af_matrix_imputed <- data.frame(pop = pop, mat, check.names = FALSE)
+
+save(af_matrix_imputed, file = "af_matrix_imputed_Haliotis.RData")
+```
+
+Lottia GOfiltcor.R script
+
+```{r}
+library(caret)
+library(dplyr)
+
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Lottia_Envdata")
+
+allpresent<-read.csv("pop_level_biooracle.csv")
+
+colnames(allpresent)
+# [1] "pop"          "site"         "lat"          "lon"          "date"        
+#[6] "n_samples"    "thetao_max"   "thetao_min"   "thetao_range" "thetao_mean" 
+#[11] "chl_max"      "chl_min"      "chl_range"    "chl_mean"     "o2_max"      
+#[16] "o2_min"       "o2_range"     "o2_mean"      "ph_max"       "ph_min"      
+#[21] "ph_range"     "ph_mean"      "so_max"       "so_min"       "so_range"    
+#[26] "so_mean"          
+
+
+
+#allpresent<-allpresent %>% filter(date == "2020-01-01T00:00:00Z")
+#rownames(allpresent)<-allpresent$site
+
+metafilt<-allpresent[, -c(1:6)]
+metafilt
+
+
+cor_site_values<-cor(metafilt, method = "pearson")
+cor_site_values
+
+# Identify highly correlated pairs (e.g., correlation > 0.7 is typical in GO papers)
+high_corr <- findCorrelation(cor_site_values, cutoff = 0.7)
+
+high_corr
+# Remove highly correlated variables
+cor_site_values_filter <- cor_site_values[, -high_corr]
+cor_site_values_filter
+
+colnames(cor_site_values_filter)
+
+metafilt2 <- metafilt %>%
+  select(any_of(colnames(cor_site_values_filter)))
+
+head(metafilt2)
+
+save(metafilt2, file="Lottiametacorfilt.RData")
+```
+
+Urchin GOfiltcor.R script
+
+```{r}
+library(caret)
+library(dplyr)
+
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchin_Envdata")
+
+allpresent<-read.csv("biooracleupdated.csv")
+
+colnames(allpresent)
+#[1] "X"            "time"         "latitude"     "longitude"    "thetao_max"  
+#[6] "thetao_min"   "thetao_range" "thetao_mean"  "chl_max"      "chl_min"     
+#[11] "chl_range"    "chl_mean"     "o2_max"       "o2_min"       "o2_range"    
+#[16] "o2_mean"      "ph_max"       "ph_min"       "ph_range"     "ph_mean"     
+#[21] "so_max"       "so_min"       "so_range"     "so_mean"      "location" 
+
+
+
+metafilt<-allpresent[, -c(1:4)]
+metafilt<-metafilt[, -c(20)]
+metafilt
+
+
+cor_site_values<-cor(metafilt, method = "pearson")
+cor_site_values
+
+# Identify highly correlated pairs (e.g., correlation > 0.7 is typical in GO papers)
+high_corr <- findCorrelation(cor_site_values, cutoff = 0.7)
+
+high_corr
+
+# Remove highly correlated variables
+cor_site_values_filter <- cor_site_values[, -high_corr]
+cor_site_values_filter
+
+colnames(cor_site_values_filter)
+
+metafilt2 <- metafilt %>%
+  select(any_of(colnames(cor_site_values_filter)))
+
+head(metafilt2)
+
+save(metafilt2, file="Urchinmetacorfilt.RData")
+```
+
+Haliotis GOfiltcor.R script
+
+```{r}
+library(caret)
+library(dplyr)
+
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Hali_Envdata")
+
+allpresent<-read.csv("allpresentdata.csv")
+
+colnames(allpresent)
+#[1] "X"            "time"         "latitude"     "longitude"    "thetao_max"  
+#[6] "thetao_min"   "thetao_range" "thetao_mean"  "chl_max"      "chl_min"     
+#[11] "chl_range"    "chl_mean"     "o2_max"       "o2_min"       "o2_range"    
+#[16] "o2_mean"      "ph_max"       "ph_min"       "ph_range"     "ph_mean"     
+#[21] "so_max"       "so_min"       "so_range"     "so_mean"      "location" 
+
+
+
+metafilt<-allpresent[, -c(1:4)]
+metafilt<-metafilt[, -c(21)]
+metafilt
+
+
+cor_site_values<-cor(metafilt, method = "pearson")
+cor_site_values
+
+# Identify highly correlated pairs (e.g., correlation > 0.7 is typical in GO papers)
+high_corr <- findCorrelation(cor_site_values, cutoff = 0.7)
+
+high_corr
+
+# Remove highly correlated variables
+cor_site_values_filter <- cor_site_values[, -high_corr]
+cor_site_values_filter
+
+colnames(cor_site_values_filter)
+
+metafilt2 <- metafilt %>%
+  select(any_of(colnames(cor_site_values_filter)))
+
+head(metafilt2)
+
+save(metafilt2, file="Haliotismetacorfilt.RData")
+```
+
+Lottia Chunking Batch Job (testing only one array)
+
+```{bash}
+#!/usr/bin/env bash
+#SBATCH -c 1
+#SBATCH -N 1
+#SBATCH -t 12:00:00
+#SBATCH --mem=200G
+#SBATCH -p general
+#SBATCH -o gradientforest.%a.out
+#SBATCH --mail-type=ALL
+#SBATCH --array=1-1
+#SBATCH --mail-user=ldmathew@uvm.edu
+
+module load Rtidyverse/4.4.1
+
+cd /users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata
+
+Rscript --vanilla 3.GFchunking.R
+
+date
+echo "Chunk $SLURM_ARRAY_TASK_ID done"
+```
+
+Lottia 3.GFchunking.R
+
+```{r}
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata")
+
+task_id <- as.integer(Sys.getenv("SLURM_ARRAY_TASK_ID"))
+
+load("af_matrix_imputed_Lottia.RData")  # contains genotable_v1
+
+# keep only numeric SNP columns first
+numeric_cols <- sapply(af_matrix_imputed, is.numeric)
+AF <- af_matrix_imputed[, numeric_cols]
+
+total_cols <- ncol(AF)
+num_chunks <- 10
+
+chunk_size <- ceiling(total_cols / num_chunks)
+
+start_index <- ((task_id - 1) * chunk_size) + 1
+end_index <- min(task_id * chunk_size, total_cols)
+
+# subset SNP chunk (columns)
+chunk <- AF[, start_index:end_index, drop = FALSE]
+
+rm(af_matrix_imputed, AF)
+
+# convert to matrix for speed
+chunk <- as.matrix(chunk)
+mode(chunk) <- "numeric"
+
+save(chunk, file = paste0("Lottia_genotypeGFnew_chunk_", task_id, ".RData"))
+
+cat("Chunk", task_id, "done: SNP columns", start_index, "-", end_index, "\n")
+```
+
+Lottia Chunking Array 2-10
+
+```{r}
+{bash}
+#!/usr/bin/env bash
+#SBATCH -c 1
+#SBATCH -N 1
+#SBATCH -t 12:00:00
+#SBATCH --mem=200G
+#SBATCH -p general
+#SBATCH -o gradientforest.%a.out
+#SBATCH --mail-type=ALL
+#SBATCH --array=2-10
+#SBATCH --mail-user=ldmathew@uvm.edu
+
+module load Rtidyverse/4.4.1
+
+cd /users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata
+
+Rscript --vanilla 3.GFchunking.R
+
+date
+echo "Chunk $SLURM_ARRAY_TASK_ID done"
+```
+
+**Images**:
+
+`none`
+
+**Notes/Observations**:
+
+**Next Steps**:
+
+- Impute Haliotis AF data
+
+- Chunk Haliotis data
+
+- Run steps
+
+------------------------------------------------------------------------
+
+## 

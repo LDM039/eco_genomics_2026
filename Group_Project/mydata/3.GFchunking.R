@@ -1,8 +1,8 @@
-
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata")
 
 task_id <- as.integer(Sys.getenv("SLURM_ARRAY_TASK_ID"))
 
-load("afimputed.RData")  # contains genotable_v1
+load("af_matrix_imputed_Urchin.RData")  # contains genotable_v1
 
 # keep only numeric SNP columns first
 numeric_cols <- sapply(af_matrix_imputed, is.numeric)
@@ -25,6 +25,6 @@ rm(af_matrix_imputed, AF)
 chunk <- as.matrix(chunk)
 mode(chunk) <- "numeric"
 
-save(chunk, file = paste0("genotypeGFnew_chunk_", task_id, ".RData"))
+save(chunk, file = paste0("Urchin_genotypeGFnew_chunk_", task_id, ".RData"))
 
 cat("Chunk", task_id, "done: SNP columns", start_index, "-", end_index, "\n")

@@ -4,8 +4,7 @@ library(gradientForest)
 task_id <- as.integer(Sys.getenv("SLURM_ARRAY_TASK_ID"))
 
 ### load metadata
-#load("/users/d/s/dsadler1/scratch/SeaUrchinEnvPop/AllProjects/gradientforest/biooracledata/metacorfilt.RData")
-load("/users/d/s/dsadler1/scratch/SeaUrchinEnvPop/AllProjects/gradientforest/biooracledata/metasigfilt.RData")
+load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Lottiametacorfilt.RData")
 metafilt2 <- as.data.frame(metafilt2)
 
 ### load genotype chunk

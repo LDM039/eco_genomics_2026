@@ -5,5 +5,6 @@
 .RData
 .Ruserdata
 *.Rproj
-./transcriptinomics/mydata
-./population_genomics/mydata
+transcriptinomics/mydata
+population_genomics/mydata
+Group_Project/mydata
