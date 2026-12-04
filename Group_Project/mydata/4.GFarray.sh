@@ -7,12 +7,12 @@
 #SBATCH -o gradientforest.%a.out # Standard output
 #SBATCH --array=1-10 # Run 10 jobs
 #SBATCH --mail-type=ALL
-#SBATCH --mail-user=daniel.sadler@uvm.edu
+#SBATCH --mail-user=ldmathew@uvm.edu
 
 module load Rtidyverse/4.4.1
 
 ### Run R script with task ID
-Rscript --vanilla GFarray2.R $SLURM_ARRAY_TASK_ID
+Rscript --vanilla 4.GFarray.R $SLURM_ARRAY_TASK_ID
 
 my_job_header
 date
