@@ -6,12 +6,12 @@
 #SBATCH -p general
 #SBATCH -o gradientforestcombine.%a.out # Standard output
 #SBATCH --mail-type=END
-#SBATCH --mail-user=daniel.sadler@uvm.edu
+#SBATCH --mail-user=ldmathew@uvm.edu
 
 module load Rtidyverse/4.4.1
 
 ### Run R script with task ID
-Rscript --vanilla combinegradientforest.R
+Rscript --vanilla 5.combinegradientforest.R
 
 my_job_header
 date

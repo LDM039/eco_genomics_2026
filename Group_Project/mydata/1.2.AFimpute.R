@@ -1,4 +1,5 @@
 library(matrixStats)
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata")
 load("AF_matrix_Haliotis.RData")
 
 # Separate pop column

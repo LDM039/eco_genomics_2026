@@ -735,7 +735,7 @@ save(af_matrix_imputed, file = "af_matrix_imputed_Haliotis.RData")
 
 ------------------------------------------------------------------------
 
-## 12.03.26 - Group Project Day 6-
+## 12.03.26 - Group Project Day 6-Catching up and Gradient Forest
 
 - Re-run Haliotis AF_matrix code (ran out of data last run)
 
@@ -744,6 +744,8 @@ save(af_matrix_imputed, file = "af_matrix_imputed_Haliotis.RData")
 - Remove highly correlated GO values
 
 - Chunking of Lottia and Urchin data
+
+  - runs lots of data as seperate GF jobs for faster processing
 
 - Run GFarray for Lottia data
 
@@ -771,9 +773,11 @@ save(af_matrix_imputed, file = "af_matrix_imputed_Haliotis.RData")
 
 `Haliotismetacorfilt.RData`
 
+`GF_combined_new.RData` - Urchin combined GF files
+
 **Programs and dependencies**:
 
-- `R version 4.5.1`
+- `R version 4.4.1`
 
 - `R-Studio`
 
@@ -1140,7 +1144,7 @@ cat("Chunk", task_id, "completed\n")
 
 - Chunk Haliotis data (3.GFchunking.R)
 
-  - \*Remember to change array number in batch code!
+  - \*Remember to change array number in batch code to 1-10!
 
 - Run step 4 GFarray.R on Urchin and Haliotis data
 
@@ -1148,4 +1152,334 @@ cat("Chunk", task_id, "completed\n")
 
 ------------------------------------------------------------------------
 
-## 
+## 12.04.26-Group Project Day 7-Visualize Go
+
+- Downloaded combined GF file for Urchin to skip some steps and expedite process
+
+- Combine Lottia GF files using batch job
+
+- Impute Haliotis AF data using batch job (large files)
+
+- Chunking of Haliotis GF data
+
+- Haliotis GF array (step 4)
+
+**Input files:**
+
+`UrchinGF_combined_new.RData` - Combined Urchin data
+
+`Urchinmetacorfilt.RData` - Urchin metadata filtered
+
+All Future Urchin pops data (Location: Urchin_Envdata)
+
+`pop_2050_126.RData pop_2050_370.RData pop_2050_585.RData pop_2100_126.RData pop_2100_370.RData pop_2100_585.RData`
+
+Haliotis pop_2100_585 data (Location: Hali_Envdata)
+
+`allspp585data.csv`
+
+**Working Directory**
+
+`/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata`
+
+**Output Files**:
+
+**Programs and dependencies**:
+
+- `R version 4.4.1 tidyverse`
+
+- `R-Studio`
+
+- `gradient forest`
+
+**Scripts**:
+
+`1.2.AFimpute.R`
+
+`3.GFchunking.R`
+
+`4.GFarray.R`
+
+`5.combinegradientforest.R`
+
+`6.visualiseGO.R`
+
+**Code**:
+
+Combining Chunked Lottia FIles
+
+```{r}
+library(gradientForest)
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Lottia_GFarray")
+
+load("GF_chunk_new1.RData");  GF1  <- GF
+load("GF_chunk_new2.RData");  GF2  <- GF
+load("GF_chunk_new3.RData");  GF3  <- GF
+load("GF_chunk_new4.RData");  GF4  <- GF
+load("GF_chunk_new5.RData");  GF5  <- GF
+load("GF_chunk_new6.RData");  GF6  <- GF
+load("GF_chunk_new7.RData");  GF7  <- GF
+load("GF_chunk_new8.RData");  GF8  <- GF
+load("GF_chunk_new9.RData");  GF9  <- GF
+load("GF_chunk_new10.RData"); GF10 <- GF
+
+GF_combined <- combinedGradientForest(
+  GF1, GF2, GF3, GF4, GF5,
+  GF6, GF7, GF8, GF9, GF10,
+  nbin = 101,
+  method = 2,
+  standardize = c("before","after")[1]
+)
+gc()
+
+save(GF_combined, file= "GF_combined.RData")
+```
+
+Lottia GF combine batch job
+
+```{bash}
+#!/usr/bin/env bash
+#SBATCH -c 1
+#SBATCH -N 1 # on one node
+#SBATCH -t 30:00:00 # Adjust as needed
+#SBATCH --mem 500G # Adjust as needed
+#SBATCH -p general
+#SBATCH -o gradientforestcombine.%a.out # Standard output
+#SBATCH --mail-type=END
+#SBATCH --mail-user=ldmathew@uvm.edu
+
+module load Rtidyverse/4.4.1
+
+### Run R script with task ID
+Rscript --vanilla 5.combinegradientforest.R
+
+my_job_header
+date
+echo "done"
+```
+
+Haliotis data imputing batch job
+
+```{bash}
+#!/bin/bash
+#SBATCH --job-name=LottiaAFimpute
+#SBATCH --partition=general
+#SBATCH --nodes=1
+#SBATCH --output=./logs/%x.%A_%a.out
+#SBATCH --error=./logs/%x.%A_%a.err
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=ldmathew@uvm.edu
+#SBATCH --time=30:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=80G
+
+module load Rtidyverse
+
+Rscript --vanilla  1.2.AFimpute.R
+
+echo "Job complete"
+```
+
+Haliotis 1.2.AFimpute.R script
+
+```{r}
+library(matrixStats)
+load("AF_matrix_Haliotis.RData")
+
+# Separate pop column
+pop <- af_matrix$pop
+
+# Convert to numeric matrix (drop pop)
+mat <- as.matrix(af_matrix[ , -1])
+
+# Convert NaN → NA (important!)
+mat[is.nan(mat)] <- NA
+
+# Fast column means
+col_means <- colMeans2(mat, na.rm = TRUE)
+
+# Replace NA values
+na_idx <- which(is.na(mat), arr.ind = TRUE)
+mat[na_idx] <- col_means[na_idx[,2]]
+
+# Recombine
+af_matrix_imputed <- data.frame(pop = pop, mat, check.names = FALSE)
+
+save(af_matrix_imputed, file = "af_matrix_imputed_Haliotis.RData")
+```
+
+Haliotis GF Chunking batch job
+
+```{bash}
+#!/usr/bin/env bash
+#SBATCH -c 1
+#SBATCH -N 1
+#SBATCH -t 12:00:00
+#SBATCH --mem=200G
+#SBATCH -p general
+#SBATCH -o gradientforest.%a.out
+#SBATCH --mail-type=ALL
+#SBATCH --array=1-10
+#SBATCH --mail-user=ldmathew@uvm.edu
+
+module load Rtidyverse/4.4.1
+
+cd /users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata
+
+Rscript --vanilla 3.GFchunking.R
+
+date
+echo "Chunk $SLURM_ARRAY_TASK_ID done"
+
+```
+
+Haliotis 3.GFchunking.R
+
+```{r}
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata")
+
+task_id <- as.integer(Sys.getenv("SLURM_ARRAY_TASK_ID"))
+
+load("af_matrix_imputed_Haliotis.RData")  # contains genotable_v1
+
+# keep only numeric SNP columns first
+numeric_cols <- sapply(af_matrix_imputed, is.numeric)
+AF <- af_matrix_imputed[, numeric_cols]
+
+total_cols <- ncol(AF)
+num_chunks <- 10
+
+chunk_size <- ceiling(total_cols / num_chunks)
+
+start_index <- ((task_id - 1) * chunk_size) + 1
+end_index <- min(task_id * chunk_size, total_cols)
+
+# subset SNP chunk (columns)
+chunk <- AF[, start_index:end_index, drop = FALSE]
+
+rm(af_matrix_imputed, AF)
+
+# convert to matrix for speed
+chunk <- as.matrix(chunk)
+mode(chunk) <- "numeric"
+
+save(chunk, file = paste0("Hali_Chunked/Haliotis_genotypeGFnew_chunk_", task_id, ".RData"))
+
+cat("Chunk", task_id, "done: SNP columns", start_index, "-", end_index, "\n")
+```
+
+Haliotis 4.GFarray batch job
+
+```{bash}
+#!/usr/bin/env bash
+#SBATCH -c 1
+#SBATCH -N 1 # on one node
+#SBATCH -t 30:00:00 # Adjust as needed
+#SBATCH --mem 200G # Adjust as needed
+#SBATCH -p general
+#SBATCH -o gradientforest.%a.out # Standard output
+#SBATCH --array=1-10 # Run 10 jobs
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=ldmathew@uvm.edu
+
+module load Rtidyverse/4.4.1
+
+### Run R script with task ID
+Rscript --vanilla 4.GFarray.R $SLURM_ARRAY_TASK_ID
+
+my_job_header
+date
+echo "done"
+```
+
+Haliotis 4.GFarray.R Script
+
+```{r}
+library(gradientForest)
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata")
+### get array task id
+task_id <- as.integer(Sys.getenv("SLURM_ARRAY_TASK_ID"))
+
+### load metadata
+load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Haliotismetacorfilt.RData")
+metafilt2 <- as.data.frame(metafilt2)
+
+
+### load genotype chunk
+chunk_file <- paste0("Hali_Chunked/Haliotis_genotypeGFnew_chunk_", task_id, ".RData")
+load(chunk_file)
+
+#load("popnames.RData")
+
+#rownames(chunk)<-popnames
+
+### object expected: genotable_v1
+genotable_imputed_noid <- chunk
+
+genotable_imputed_noid <- as.data.frame(genotable_imputed_noid)
+
+### fix SNP column names
+colnames(genotable_imputed_noid) <- make.names(
+  colnames(genotable_imputed_noid),
+  unique = TRUE
+)
+
+### Check that SNP names are now valid
+stopifnot(
+  all(make.names(colnames(genotable_imputed_noid),
+                 unique = TRUE) == colnames(genotable_imputed_noid))
+)
+
+### gradient forest parameters
+maxLevel <- log2(0.368 * nrow(metafilt2) / 2)
+
+cat("Running Gradient Forest for chunk:", task_id, "\n")
+cat("Number of SNPs:", ncol(genotable_imputed_noid), "\n")
+
+GF <- gradientForest(
+  cbind(metafilt2, genotable_imputed_noid),
+  predictor.vars = colnames(metafilt2),
+  response.vars = colnames(genotable_imputed_noid),
+  ntree = 50,
+  maxLevel = maxLevel,
+  trace = TRUE,
+  corr.threshold = 0.5
+)
+
+### save output
+outfile <- paste0("Haliotis_GFarray/GF_chunk_new", task_id, ".RData")
+save(GF, file = outfile)
+
+cat("Chunk", task_id, "completed\n")
+```
+
+**Notes/Observations**:
+
+- Steps 4-5 skipped for Urchin data, combined GF array file can be found in Urchin_GFarray folder
+
+- Error with Haliotis 4.GFarray.R script (also in gradientforest.1.out)
+
+  ```{Error in data.frame(..., check.names = FALSE) :}
+    arguments imply differing number of rows: 46, 24
+  Calls: gradientForest -> cbind -> cbind -> data.frame
+  Execution halted
+  ```
+
+- Error with Urchin 6.visualiseGO.R script
+
+  ```{Error in predict.combinedGradientForest(GF_combined, metafilt2) :}
+    the following predictors are not in the gradientForest:
+    ph_min, o2_range, chl_max
+  ```
+
+**Next Steps**:
+
+- Check for LottiaGFcombine output (Lottia_GFarray folder)
+
+- Ask Daniel about Haliotis GF issue (likely formatting) or see if there is already a combined Haliotis GF file
+
+  - same formatting errors as sea urchin script
+
+- Get lottia future env data for step 6 (visualizing)
+
+- Troubleshoot 6.visualiseGO.R error (missing predictors)
