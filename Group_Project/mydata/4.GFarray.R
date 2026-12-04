@@ -4,12 +4,12 @@ setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata")
 task_id <- as.integer(Sys.getenv("SLURM_ARRAY_TASK_ID"))
 
 ### load metadata
-load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Lottiametacorfilt.RData")
+load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchinmetacorfilt.RData")
 metafilt2 <- as.data.frame(metafilt2)
 
 
 ### load genotype chunk
-chunk_file <- paste0("Lottia_Chunked/Lottia_genotypeGFnew_chunk_", task_id, ".RData")
+chunk_file <- paste0("Urchin_Chunked/Urchin_genotypeGFnew_chunk_", task_id, ".RData")
 load(chunk_file)
 
 #load("popnames.RData")
@@ -50,7 +50,7 @@ GF <- gradientForest(
 )
 
 ### save output
-outfile <- paste0("GF_chunk_new", task_id, ".RData")
+outfile <- paste0("Urchin_GFarray/GF_chunk_new", task_id, ".RData")
 save(GF, file = outfile)
 
 cat("Chunk", task_id, "completed\n")
