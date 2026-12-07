@@ -1184,6 +1184,8 @@ Haliotis pop_2100_585 data (Location: Hali_Envdata)
 
 **Output Files**:
 
+`GF_combined.RData` -Lottia GF combined file (Lottia_GFarray)
+
 **Programs and dependencies**:
 
 - `R version 4.4.1 tidyverse`
@@ -1483,3 +1485,37 @@ cat("Chunk", task_id, "completed\n")
 - Get lottia future env data for step 6 (visualizing)
 
 - Troubleshoot 6.visualiseGO.R error (missing predictors)
+
+------------------------------------------------------------------------
+
+## 12.07.26-Group Project Day 8-Visualize Go
+
+- Edit visualize GO script for Lottia data
+
+**Input files:**
+
+`pop_level_biooracle.csv`
+
+`Lottiametacorfilt.RData`
+
+`GF_combined.RData` - Lottia combined GF files
+
+**Working Directory**
+
+`/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata`
+
+**Output Files**:
+
+**Programs and dependencies**:
+
+- `R version 4.4.1 tidyverse`
+
+- `R-Studio`
+
+- Gradient Forest
+
+**Scripts**:
+
+`6.lottiavisualiseGO.R`
+
+**Code**:
