@@ -8,18 +8,14 @@ library(data.table)
 library(purrr)
 library(bootstrap)
 
-loaded_metadata<-read.csv("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchin_Envdata/biooracleupdated.csv")
-load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchinmetacorfilt.RData")
-load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchin_GFarray/UrchinGF_combined_new.RData")
-load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchin_Envdata/pop_2050_126.RData")
-load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchin_Envdata/pop_2050_370.RData")
-load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchin_Envdata/pop_2050_585.RData")
-load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchin_Envdata/pop_2100_126.RData")
-load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchin_Envdata/pop_2100_370.RData")
-load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchin_Envdata/pop_2100_585.RData")
-#ls() tells you what you loaded
-#for hali 585 future data csv do pop_2100_585<-read.csv(allspp585data.csv)
-meta2020 <- loaded_metadata
+load("/users/d/s/dsadler1/scratch/SeaUrchinEnvPop/AllProjects/gradientforest/biooracledata/metacorfilt.RData")
+load("/gpfs2/scratch/dsadler1/SeaUrchinEnvPop/AllProjects/gradientforest/GFrun10/GF_combined_new.RData")
+load("/users/d/s/dsadler1/scratch/SeaUrchinEnvPop/AllProjects/gradientforest/biooracledata/pop_2050_126.RData")
+load("pop_2050_370.RData")
+load("pop_2050_585.RData")
+load("pop_2100_126.RData")
+load("pop_2100_370.RData")
+load("pop_2100_585.RData")
 
 pop_2100_585 %>% filter(time == "2090-01-01T00:00:00Z") -> pop_2100_585
 
