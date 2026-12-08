@@ -1488,9 +1488,11 @@ cat("Chunk", task_id, "completed\n")
 
 ------------------------------------------------------------------------
 
-## 12.07.26-Group Project Day 8-Visualize Go
+## 12.08.26-Group Project Day 8-More Troubleshooting and Visualize Go
 
 - Edit visualize GO script for Lottia data
+- Troubleshoot Haliotis GOfiltcor script
+- Rerun Haliotis GF array script (4.GFarray.R)
 
 **Input files:**
 
@@ -1500,11 +1502,15 @@ cat("Chunk", task_id, "completed\n")
 
 `GF_combined.RData` - Lottia combined GF files
 
+`allpresHali.RData`
+
 **Working Directory**
 
 `/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata`
 
 **Output Files**:
+
+`Haliotismetacorfilt.RData`
 
 **Programs and dependencies**:
 
@@ -1518,4 +1524,77 @@ cat("Chunk", task_id, "completed\n")
 
 `6.lottiavisualiseGO.R`
 
+`2.GOfiltcor.R`
+
+`4.GFarray.R`
+
 **Code**:
+
+Fixed Haliotis GOfiltcor script
+
+```{r}
+library(caret)
+library(dplyr)
+
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Hali_Envdata")
+
+allpresdata <- load("allpresHali.RData")
+
+allpresent <- get(allpresdata)
+
+colnames(allpresent)
+#[1] "time"         "latitude"     "longitude"    "thetao_max"  
+#[5] "thetao_min"   "thetao_range" "thetao_mean"  "chl_max"     
+#[9] "chl_min"      "chl_range"    "chl_mean"     "dfe_max"     
+#[13] "dfe_min"      "dfe_range"    "dfe_mean"     "no3_max"     
+#[17] "no3_min"      "no3_range"    "no3_mean"     "o2_max"      
+#[21] "o2_min"       "o2_range"     "o2_mean"      "ph_max"      
+#[25] "ph_min"       "ph_range"     "ph_mean"      "po4_max"     
+#[29] "po4_min"      "po4_range"    "po4_mean"     "so_max"      
+#[33] "so_min"       "so_range"     "so_mean"      "location"    
+
+
+
+metafilt<-allpresent[, -c(1:4)]
+metafilt<-metafilt[, -c(32)]
+
+metafilt <- as.data.frame(
+  lapply(metafilt, function(x) as.numeric(as.character(x)))
+)
+
+cor_site_values<-cor(metafilt, method = "pearson")
+cor_site_values
+
+# Identify highly correlated pairs (e.g., correlation > 0.7 is typical in GO papers)
+high_corr <- findCorrelation(cor_site_values, cutoff = 0.7)
+
+high_corr
+
+# Remove highly correlated variables
+cor_site_values_filter <- cor_site_values[, -high_corr]
+cor_site_values_filter
+
+colnames(cor_site_values_filter)
+
+metafilt2 <- metafilt %>%
+  select(any_of(colnames(cor_site_values_filter)))
+
+head(metafilt2)
+
+save(metafilt2, file="Haliotismetacorfilt.RData")
+
+```
+
+Notes/Observations:
+
+- Issue adressed with Haliotis 2.GOfiltcor.R script, num of colums was 48 instead of 24
+
+- Chatgpt was used to determine why `allpresHali.RData` was being read as chr rather than num, and how to convert cols to num
+
+  ```{r}
+  metafilt <- as.data.frame(
+    lapply(metafilt, function(x) as.numeric(as.character(x)))
+  )
+
+  #Code derived using AI
+  ```

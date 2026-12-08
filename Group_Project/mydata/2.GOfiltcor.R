@@ -1,9 +1,9 @@
 library(caret)
 library(dplyr)
 
-setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Hali_Envdata")
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchin_Envdata")
 
-allpresent<-read.csv("allpresentdata.csv")
+allpresent<-read.csv("biooracleupdated.csv")
 
 colnames(allpresent)
 #[1] "X"            "time"         "latitude"     "longitude"    "thetao_max"  
@@ -15,7 +15,7 @@ colnames(allpresent)
 
 
 metafilt<-allpresent[, -c(1:4)]
-metafilt<-metafilt[, -c(21)]
+metafilt<-metafilt[, -c(20)]
 metafilt
 
 
@@ -38,4 +38,4 @@ metafilt2 <- metafilt %>%
 
 head(metafilt2)
 
-save(metafilt2, file="Haliotismetacorfilt.RData")
+save(metafilt2, file="Urchinmetacorfilt.RData")
