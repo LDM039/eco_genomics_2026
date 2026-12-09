@@ -1612,7 +1612,7 @@ meta2020 <- loaded_metadata
 
 #pop_2100_585 %>% filter(time == "2090-01-01T00:00:00Z") -> pop_2100_585
 
-pop_2100_585_filt<-pop_2100_585 %>% select(thetao_min, chl_range, chl_mean, so_max)
+pop_2100_585_filt<-pop_2100_585 %>% select(chl_range, o2_min, so_max, so_min)
 
 
 pop_2100_585_filt<-pop_2100_585 %>% select(chl_range, o2_min, so_max, so_min)
