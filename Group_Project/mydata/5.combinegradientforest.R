@@ -1,5 +1,5 @@
 library(gradientForest)
-setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Lottia_GFarray")
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Haliotis_GFarray")
 
 load("GF_chunk_new1.RData");  GF1  <- GF
 load("GF_chunk_new2.RData");  GF2  <- GF

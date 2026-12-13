@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 #SBATCH -c 1
 #SBATCH -N 1 # on one node
-#SBATCH -t 30:00:00 # Adjust as needed
+#SBATCH -t 60:00:00 # Adjust as needed
 #SBATCH --mem 500G # Adjust as needed
-#SBATCH -p general
+#SBATCH -p week
 #SBATCH -o gradientforestcombine.%a.out # Standard output
 #SBATCH --mail-type=END
 #SBATCH --mail-user=ldmathew@uvm.edu

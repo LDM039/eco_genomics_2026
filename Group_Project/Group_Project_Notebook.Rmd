@@ -1875,7 +1875,7 @@ ggsave(
 
 Lottia Genomic Offset
 
-![](myresults/GFplot_allout_sigenv_axis2100_585.png)
+![](myresults/GFplot_allout_sigenv_axis.png)
 
 Urchin Genomic Offset
 
@@ -1894,3 +1894,109 @@ Urchin Genomic Offset
 
   #Code derived using AI
   ```
+
+- Looks as though there is a latitudinal structure for genomic offset in Lottia populations
+
+  - more northenly populations have higher genomic offset
+
+- No clear patterns for genomic offset in urchin
+
+**Next Steps:**
+
+- Combine GF array for Haliotis data
+
+- Visualize haliotis data
+
+------------------------------------------------------------------------
+
+## 12.13.26-Group Project Day 9-Combine Haliotis GF array
+
+- Use `5.combineGF.sh` code for haliotis GF outputs
+
+**Input files:**
+
+`GF_chunk_new.Rdata` For GF 1-10 in Haliotis_GF array folder
+
+**Working Directory**
+
+`/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata`
+
+**Output Files**:
+
+`GF_combined.RData`
+
+**Programs and dependencies**:
+
+- `R version 4.4.1 tidyverse`
+
+- `R-Studio`
+
+- Gradient Forest
+
+**Scripts**:
+
+- `5.combineGF.sh`
+
+**Code**:
+
+combineHali batch job
+
+```{r}
+#!/usr/bin/env bash
+#SBATCH -c 1
+#SBATCH -N 1 # on one node
+#SBATCH -t 60:00:00 # Adjust as needed
+#SBATCH --mem 500G # Adjust as needed
+#SBATCH -p week
+#SBATCH -o gradientforestcombine.%a.out # Standard output
+#SBATCH --mail-type=END
+#SBATCH --mail-user=ldmathew@uvm.edu
+
+module load Rtidyverse/4.4.1
+
+### Run R script with task ID
+Rscript --vanilla 5.combinegradientforest.R
+
+my_job_header
+date
+echo "done"
+```
+
+`5.combinegradientforest.R`
+
+```{r}
+library(gradientForest)
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Haliotis_GFarray")
+
+load("GF_chunk_new1.RData");  GF1  <- GF
+load("GF_chunk_new2.RData");  GF2  <- GF
+load("GF_chunk_new3.RData");  GF3  <- GF
+load("GF_chunk_new4.RData");  GF4  <- GF
+load("GF_chunk_new5.RData");  GF5  <- GF
+load("GF_chunk_new6.RData");  GF6  <- GF
+load("GF_chunk_new7.RData");  GF7  <- GF
+load("GF_chunk_new8.RData");  GF8  <- GF
+load("GF_chunk_new9.RData");  GF9  <- GF
+load("GF_chunk_new10.RData"); GF10 <- GF
+
+GF_combined <- combinedGradientForest(
+  GF1, GF2, GF3, GF4, GF5,
+  GF6, GF7, GF8, GF9, GF10,
+  nbin = 101,
+  method = 2,
+  standardize = c("before","after")[1]
+)
+gc()
+
+save(GF_combined, file= "GF_combined.RData")
+```
+
+**Notes/Observations:**
+
+- none
+
+**Next Steps:**
+
+- Look for GF combine output in `Haliotis_GFarray` folder
+
+- Visualize Haliotis data
