@@ -1,9 +1,9 @@
 library(caret)
 library(dplyr)
 
-setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchin_Envdata")
+setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Lottia_Envdata")
 
-allpresent<-read.csv("biooracleupdated.csv")
+allpresent<-read.csv("pop_level_biooracle.csv")
 
 colnames(allpresent)
 #[1] "X"            "time"         "latitude"     "longitude"    "thetao_max"  

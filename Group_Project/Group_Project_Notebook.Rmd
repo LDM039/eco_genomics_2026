@@ -1604,7 +1604,10 @@ library(bootstrap)
 loaded_metadata<-read.csv("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Lottia_Envdata/pop_level_biooracle.csv")
 load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Lottiametacorfilt.RData")
 load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Lottia_GFarray/GF_combined.RData")
-
+#see number of SNP regression forests in GF_combined
+length(GF_combined$rsq)
+#calc importance of environmental predictors
+GF_importance <- importance(GF_combined,type = "Weighted",sort = TRUE)
 setwd("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Lottia_Envdata")
 pop_2100_585<-read.csv("pop_level_biooracle_future585.csv")
 
@@ -1749,7 +1752,10 @@ library(bootstrap)
 loaded_metadata<-read.csv("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchin_Envdata/biooracleupdated.csv")
 load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchinmetacorfilt.RData")
 load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchin_GFarray/UrchinGF_combined_new.RData")
-
+#see number of SNP regression forests in GF_combined
+length(GF_combined$rsq)
+#calc importance of environmental predictors
+GF_importance <- importance(GF_combined,type = "Weighted",sort = TRUE)
 load("/users/l/d/ldmathew/projects/eco_genomics_2026/Group_Project/mydata/Urchin_Envdata/pop_2100_585.RData")
 
 meta2020 <- loaded_metadata
